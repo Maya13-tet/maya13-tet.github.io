@@ -235,19 +235,31 @@ footer{padding:26px 0 40px;color:var(--ink-3);font-size:14px;display:flex;flex-w
 </style>
 <!-- Yandex.Metrika counter -->
 <script type="text/javascript">
-(function(m,e,t,r,i,k,a){
-  m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
-  m[i].l=1*new Date();
-  for (var j = 0; j < document.scripts.length; j++) { if (document.scripts[j].src === r) { return; } }
-  k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
-})(window, document, "script", "https://mc.yandex.ru/metrika/tag.js", "ym");
+(function(){
+  // Личный флаг «не считать мои визиты»: открыть сайт с ?nocount=1 - включить для этого браузера, с ?nocount=0 - выключить.
+  // Работает через localStorage и не зависит от IP и ВПН.
+  var off = false;
+  try {
+    var q = new URLSearchParams(location.search).get('nocount');
+    if (q === '1') { localStorage.setItem('bmv_nocount', '1'); off = true; }
+    if (q === '0') { localStorage.removeItem('bmv_nocount'); }
+    if (localStorage.getItem('bmv_nocount') === '1') off = true;
+  } catch (_) {}
+  if (off) return;
+  (function(m,e,t,r,i,k,a){
+    m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+    m[i].l=1*new Date();
+    for (var j = 0; j < document.scripts.length; j++) { if (document.scripts[j].src === r) { return; } }
+    k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
+  })(window, document, "script", "https://mc.yandex.ru/metrika/tag.js", "ym");
 
-ym(114705831, "init", {
-  clickmap:true,
-  trackLinks:true,
-  accurateTrackBounce:true,
-  webvisor:true
-});
+  ym(114705831, "init", {
+    clickmap:true,
+    trackLinks:true,
+    accurateTrackBounce:true,
+    webvisor:true
+  });
+})();
 </script>
 <noscript><div><img src="https://mc.yandex.ru/watch/114705831" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
 <!-- /Yandex.Metrika counter -->
