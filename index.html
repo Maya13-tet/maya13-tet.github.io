@@ -209,6 +209,29 @@ footer{padding:26px 0 40px;color:var(--ink-3);font-size:14px;display:flex;flex-w
 .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.8,.2,1)}
 .reveal.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}}
+
+/* новогодняя акция (24-31.12.2026): верхняя полоса, баннер, цена тарифа */
+.ny-bar{background:linear-gradient(90deg,#08352A,#0E4A37 50%,#08352A);color:#FFF8E7;font-size:14px;line-height:1.35}
+.ny-bar .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px 16px;padding-top:9px;padding-bottom:9px;text-align:center}
+.ny-bar b{color:#FFD35C;font-weight:600}
+.ny-bar a{display:inline-flex;align-items:center;color:#08352A;background:#FFD35C;font-weight:600;text-decoration:none;padding:5px 14px;border-radius:999px;font-size:13px;white-space:nowrap;transition:background .2s,transform .2s}
+.ny-bar a:hover{background:#fff;transform:translateY(-1px)}
+
+/* баннер-картинка акции: весь баннер кликабелен и ведёт к кнопкам связи */
+.ny-promo{scroll-margin-top:76px;margin:0 0 10px;border-radius:32px;overflow:hidden;background:#0D1B4B;box-shadow:0 30px 60px -34px rgba(6,43,33,.55);line-height:0}
+.ny-pic{display:block;border-radius:32px;text-decoration:none}
+.ny-pic img{display:block;width:100%;height:auto;transition:filter .25s}
+@media (hover:hover) and (pointer:fine){.ny-pic:hover img{filter:brightness(1.04)}}
+.ny-pic:focus-visible{outline:3px solid #FFD35C;outline-offset:-3px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+
+/* тариф «Сайт-визитка» по акции */
+.plan--ny{background:linear-gradient(180deg,#FFFBF0,#fff 42%);box-shadow:inset 0 0 0 2px #E8362F,0 26px 48px -32px rgba(232,54,47,.5)}
+.plan-tag.ny-tag{background:#E8362F;color:#fff}
+@media (max-width:899px){.plan--ny h3{padding-right:140px}}
+.ny-plan-price{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 12px;color:#E8362F}
+.ny-plan-price s{font:600 18px/1 var(--display);color:var(--ink-3)}
+.ny-plan-price small{font:500 13px/1.3 var(--body);color:#C22A23;background:#FDECEA;padding:5px 10px;border-radius:999px;white-space:nowrap;align-self:center}
 </style>
 <!-- Yandex.Metrika counter -->
 <script type="text/javascript">
@@ -230,6 +253,12 @@ ym(114705831, "init", {
 <!-- /Yandex.Metrika counter -->
 </head>
 <body>
+<div class="ny-bar">
+  <div class="wrap">
+    <span>Новогодняя акция: <b>сайт-визитка за 8&nbsp;000&nbsp;₽</b> вместо 10&nbsp;000&nbsp;₽ · до 31 декабря</span>
+    <a href="#ny-promo">Подробнее</a>
+  </div>
+</div>
 <header class="top"><div class="wrap">
   <a class="brand" href="#"><i id="brandInit"></i><span id="brandName"></span></a>
   <a class="btn btn-main" href="#write">Написать</a>
@@ -246,6 +275,13 @@ ym(114705831, "init", {
     <div class="fan" id="fan" aria-label="Мои работы"></div>
   </section>
 
+  <section class="ny-promo" id="ny-promo" aria-labelledby="nyTitle">
+    <h2 class="sr-only" id="nyTitle">Новогодняя акция: сайт для бизнеса за 8 000 ₽ вместо 10 000 ₽ до 31 декабря</h2>
+    <a class="ny-pic" href="#write" data-ny-cta aria-label="Новогодняя акция: сайт для бизнеса за 8 000 ₽ вместо 10 000 ₽ до 31 декабря. Хочу сайт за 8 000 ₽">
+      <img src="assets/ny-akciya-2026.webp" srcset="assets/ny-akciya-2026-768.webp 768w, assets/ny-akciya-2026.webp 1536w" sizes="(min-width:1244px) 1116px, (min-width:760px) calc(100vw - 64px), calc(100vw - 32px)" width="1536" height="1024" alt="Новогодняя акция: сайт для бизнеса за 8 000 ₽ вместо 10 000 ₽ до 31 декабря" decoding="async">
+    </a>
+  </section>
+
   <section class="block" id="works">
     <div class="block-head reveal"><div><div class="eyebrow">Работы</div><h2>Примеры демо-сайтов для разных направлений бизнеса</h2></div><p id="worksNote"></p></div>
     <div id="cases"></div>
@@ -255,10 +291,11 @@ ym(114705831, "init", {
     <div class="block-head reveal"><div><div class="eyebrow">Услуги и цены</div><h2>Понятные решения для вашего бизнеса</h2></div><p>Выберите подходящий вариант сайта. Перед заказом я подготовлю демонстрацию, чтобы вы могли увидеть будущий результат</p></div>
 
     <div class="plans reveal">
-      <article class="plan">
+      <article class="plan plan--ny">
+        <span class="badge plan-tag ny-tag">Новогодняя цена</span>
         <h3>Сайт-визитка</h3>
         <p class="plan-desc">Для бизнеса, которому нужно достойно представить свои услуги в интернете</p>
-        <p class="plan-price">10 000 ₽</p>
+        <p class="plan-price ny-plan-price"><s>10 000 ₽</s> 8 000 ₽ <small>до 31 декабря</small></p>
         <ul class="plan-list">
           <li>Индивидуальный дизайн сайта под направление бизнеса</li>
           <li>Информация о компании или специалисте</li>
@@ -270,7 +307,7 @@ ym(114705831, "init", {
           <li>Адаптация под смартфоны и компьютеры</li>
           <li>Первоначальная настройка сайта</li>
         </ul>
-        <a class="btn btn-main plan-btn" href="#write" data-bot target="_blank" rel="noopener">Выбрать сайт-визитку</a>
+        <a class="btn btn-main plan-btn" href="#write" data-bot data-ny-cta target="_blank" rel="noopener">Выбрать сайт-визитку</a>
       </article>
 
       <article class="plan plan--hot">
@@ -417,6 +454,7 @@ ym(114705831, "init", {
     else if (h.includes('max.ru/') || h.includes('to.max.ru/')) goal('click_max');
     else if (/^(https?:)?\/\/(?!bmvyalta\.ru|[^/]*\.bmvyalta\.ru)/.test(h) && h.startsWith('http')) goal('click_site');
     if (a.closest('[data-tariff]')) goal('click_tariff');
+    if (a.closest('[data-ny-cta]')) goal('click_promo');
   });
 
   // живой телефон
